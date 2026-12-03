@@ -232,7 +232,7 @@ function renderFrame(ctx, { bgImages, theme, zone, elapsed, thresholds, label })
   const state = computeState(elapsed, thresholds);
   if (theme === 'plain') drawPlainBackground(ctx, state);
   else ctx.drawImage(bgImages[state], 0, 0, W, H);
-  drawTimingRules(ctx, { label, thresholds });
+  drawTimingRules(ctx, { label, thresholds, state });
   drawBigTimer(ctx, zone, formatTime(elapsed), isOvertime(elapsed, thresholds));
 }
 

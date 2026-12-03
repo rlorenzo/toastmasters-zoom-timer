@@ -460,9 +460,16 @@ export function drawBigTimer(ctx, zone, text, overtime) {
 // Draw the speech category + Green/Yellow/Red threshold chips, right-aligned in
 // the stage's top bar. Gives the audience the timing rules at a glance without
 // crowding the logo or the baked-in state label. `label` is optional; the chips
-// render from `thresholds` alone.
+// render from `thresholds` alone. `state` picks the label ink: white reads on
+// every flood except yellow, which gets the same dark ink as its state label.
 export function drawTimingRules(ctx, opts) {
-  const { label, thresholds, rightX = RULES_HEADER.rightX, centerY = RULES_HEADER.centerY } = opts;
+  const {
+    label,
+    thresholds,
+    state,
+    rightX = RULES_HEADER.rightX,
+    centerY = RULES_HEADER.centerY,
+  } = opts;
   if (!thresholds) return;
 
   const catFont = `700 36px ${UI_FONT}`;
@@ -498,10 +505,14 @@ export function drawTimingRules(ctx, opts) {
     ctx.save();
     ctx.font = catFont;
     ctx.textAlign = 'left';
-    ctx.shadowColor = 'rgba(0,0,0,0.55)';
-    ctx.shadowBlur = 4;
-    ctx.shadowOffsetY = 1;
-    ctx.fillStyle = '#ffffff';
+    if (state === 'yellow') {
+      ctx.fillStyle = PLAIN_BG.yellow.ink;
+    } else {
+      ctx.shadowColor = 'rgba(0,0,0,0.55)';
+      ctx.shadowBlur = 4;
+      ctx.shadowOffsetY = 1;
+      ctx.fillStyle = '#ffffff';
+    }
     ctx.fillText(label, x, centerY);
     ctx.restore();
     x += catWidth + catGap;
@@ -608,7 +619,7 @@ export function renderStage(ctx, opts) {
 
   // Timing-rules header — drawn over the background in every mode for constant
   // audience context.
-  drawTimingRules(ctx, { label: presetLabel, thresholds });
+  drawTimingRules(ctx, { label: presetLabel, thresholds, state });
 
   // Clock badge — only shown while the big timer is not taking the stage.
   if (!showBigTimer) {

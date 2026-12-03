@@ -411,6 +411,19 @@ describe('drawTimingRules', () => {
     expect(texts).not.toContain('Prepared Speech');
     expect(texts).toEqual(expect.arrayContaining(['2:00', '2:30', '3:00']));
   });
+  it('inks the label dark on yellow and white elsewhere', () => {
+    const labelInk = (state) => {
+      const ctx = makeCtx();
+      let ink;
+      ctx.fillText = (t) => {
+        if (t === 'Prepared Speech') ink = ctx.fillStyle;
+      };
+      drawTimingRules(ctx, { label: 'Prepared Speech', thresholds: PRESETS.prepared, state });
+      return ink;
+    };
+    expect(labelInk('yellow')).toBe('rgba(36,31,0,0.86)');
+    for (const s of ['start', 'green', 'red']) expect(labelInk(s)).toBe('#ffffff');
+  });
   it('no-ops without thresholds', () => {
     const ctx = makeCtx();
     drawTimingRules(ctx, { label: 'Prepared Speech' });
