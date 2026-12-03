@@ -220,11 +220,10 @@ function registerFonts() {
 // load; only the branded theme needs the JPEGs.
 async function loadBackgrounds(theme) {
   if (theme === 'plain') return {};
-  const out = {};
-  for (const [state, src] of Object.entries(IMAGES)) {
-    out[state] = await loadImage(join(ROOT, src));
-  }
-  return out;
+  const entries = await Promise.all(
+    Object.entries(IMAGES).map(async ([state, src]) => [state, await loadImage(join(ROOT, src))])
+  );
+  return Object.fromEntries(entries);
 }
 
 // Compose one frame: flood background for the current state, the timing-rules
@@ -328,6 +327,8 @@ async function generate(ff, name, th, layout, opts, bgImages) {
     // Slice via the view's own offset/length so it stays correct even if the
     // canvas ever returns a view into a larger buffer.
     const { data } = ctx.getImageData(0, 0, W, H);
+    // Frames must reach ffmpeg in order, and each write waits for backpressure.
+    // oxlint-disable-next-line no-await-in-loop
     await writeFrame(ffmpeg.stdin, Buffer.from(data.buffer, data.byteOffset, data.byteLength));
   }
   ffmpeg.stdin.end();
@@ -353,6 +354,8 @@ async function main() {
 
   for (const [name, th] of jobs) {
     for (const layout of wantLayouts) {
+      // Encode one video at a time; parallel ffmpeg runs would fight for CPU.
+      // oxlint-disable-next-line no-await-in-loop
       const { outFile, total } = await generate(FFMPEG, name, th, layout, opts, bgImages);
       logJob(name, layout, th, total, outFile);
     }
