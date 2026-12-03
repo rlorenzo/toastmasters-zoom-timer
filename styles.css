@@ -1,6 +1,6 @@
 /* =========================================================
    Toastmasters Zoom Timer — styles.css
-   Dark mode, glassmorphism sidebar, premium feel.
+   Dark mode, floating sidebar.
    No JavaScript logic lives here.
    ========================================================= */
 
@@ -33,14 +33,15 @@
 
   /* App surfaces — dark, Loyal Blue based */
   --color-bg: #00121d;
-  --color-surface: rgba(0, 40, 62, 0.72);
+  /* Near-opaque so text keeps AA contrast over the green/yellow/red stage. */
+  --color-surface: rgba(0, 40, 62, 0.94);
   --color-surface-solid: #042a40; /* opaque dark Loyal Blue for dialog + select menu */
   --color-surface-hover: rgba(255, 255, 255, 0.07);
   --color-border: rgba(255, 255, 255, 0.12);
   --color-border-strong: rgba(255, 255, 255, 0.24);
   --color-text: var(--tm-fair-gray);
   --color-text-muted: var(--tm-cool-gray);
-  --color-text-dim: #6f8086;
+  --color-text-dim: #93a2a6; /* >=4.5:1 on sidebar and dialog surfaces */
 
   /* Accent — Happy Yellow */
   --color-accent: var(--tm-happy-yellow);
@@ -52,12 +53,12 @@
   --color-green: #34d058;
   --color-yellow: var(--tm-happy-yellow);
   --color-red: #f05252;
+  --color-red-text: #ff8f8f; /* small red text on dark tinted surfaces */
   --color-overtime-glow: rgba(240, 82, 82, 0.22);
   --color-overtime-border: rgba(240, 82, 82, 0.7);
 
   /* Sidebar */
   --sidebar-width: 280px;
-  --sidebar-blur: 12px;
   --sidebar-radius: 16px;
   --sidebar-gap: 12px;
 
@@ -179,7 +180,7 @@ body.is-overtime #stage-wrap::after {
   }
 }
 
-/* ── Sidebar — glassmorphism floating panel ───────────────── */
+/* ── Sidebar — floating panel ─────────────────────────────── */
 #sidebar {
   position: fixed;
   top: 50%;
@@ -190,10 +191,8 @@ body.is-overtime #stage-wrap::after {
   overflow-y: auto;
   overflow-x: hidden;
 
-  /* Glass effect */
+  /* No backdrop-filter: it would re-blur the live canvas every frame. */
   background: var(--color-surface);
-  backdrop-filter: blur(var(--sidebar-blur)) saturate(180%);
-  -webkit-backdrop-filter: blur(var(--sidebar-blur)) saturate(180%);
   border: 1px solid var(--color-border);
   border-radius: var(--sidebar-radius);
   box-shadow:
@@ -320,7 +319,7 @@ body.stage-clean {
 #state-label-html[data-state='red'],
 #state-label-html[data-state='overtime'] {
   background: rgba(240, 82, 82, 0.18);
-  color: var(--color-red);
+  color: var(--color-red-text);
 }
 
 /* ── Field groups (selects, labels) ──────────────────────── */
@@ -435,7 +434,7 @@ select option {
   color: var(--color-yellow);
 }
 .custom-field:nth-child(3) label {
-  color: var(--color-red);
+  color: var(--color-red-text);
 }
 
 /* ── Keyboard shortcut badges ─────────────────────────────── */
@@ -452,7 +451,7 @@ kbd {
   border-bottom-width: 2px;
   border-radius: 4px;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   color: var(--color-text-muted);
   letter-spacing: 0;
@@ -530,7 +529,7 @@ kbd {
 }
 
 .btn-primary kbd {
-  color: rgba(0, 41, 63, 0.6);
+  color: var(--color-accent-ink);
   background: rgba(0, 0, 0, 0.12);
 }
 
@@ -557,6 +556,10 @@ kbd {
   color: var(--color-accent);
 }
 
+.btn-icon[aria-pressed='true'] kbd {
+  color: inherit;
+}
+
 /* Ghost style (help button) */
 .btn-ghost {
   background: transparent;
@@ -581,10 +584,6 @@ kbd {
   font-size: 11px;
   color: var(--color-text-dim);
   text-align: center;
-}
-
-.shortcut-hint kbd {
-  font-size: 10px;
 }
 
 /* ── Dialog — Setup Guide ─────────────────────────────────── */
@@ -688,7 +687,7 @@ dialog::backdrop {
 }
 
 .setup-recommended {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;

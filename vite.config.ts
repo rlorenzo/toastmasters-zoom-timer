@@ -14,7 +14,14 @@ export default defineConfig({
     trailingComma: 'es5',
     arrowParens: 'always',
     endOfLine: 'lf',
-    ignorePatterns: ['**/*.md', 'images/**', 'coverage/**', 'dist/**', '**/*.min.*'],
+    ignorePatterns: [
+      '**/*.md',
+      'images/**',
+      'coverage/**',
+      'dist/**',
+      '**/*.min.*',
+      '.impeccable/**',
+    ],
   },
   lint: {
     ignorePatterns: ['images/**', 'coverage/**', 'dist/**', '**/*.min.*'],

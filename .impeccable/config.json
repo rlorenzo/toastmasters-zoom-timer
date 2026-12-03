@@ -1,0 +1,41 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "montserrat",
+        "createdAt": "2026-12-03T04:33:36.931Z",
+        "reason": "Claude decided: DESIGN.md/index.html name Montserrat as the brand's free Gotham alternate from the Toastmasters brand manual"
+      },
+      {
+        "rule": "gray-on-color",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-03T04:34:41.063Z",
+        "reason": "user confirmed: grays are brand Cool Gray #a9b2b1 and #93a2a6 text-dim, both >=5.2:1 (WCAG AA) on the dark Loyal Blue surfaces"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-03T04:34:58.915Z",
+        "reason": "user confirmed: compact Operate sidebar; weight separates headings from body"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-03T04:35:02.079Z",
+        "reason": "user confirmed: zero-offset red glow is the intentional overtime warning pulse"
+      }
+    ]
+  }
+}

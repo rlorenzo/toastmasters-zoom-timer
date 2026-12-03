@@ -22,7 +22,8 @@ dist/
 build/
 .cache/
 .fallow/
-.impeccable/
+.impeccable/*
+!.impeccable/config.json
 
 # Test coverage output
 coverage/
