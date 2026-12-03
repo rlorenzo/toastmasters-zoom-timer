@@ -55,6 +55,7 @@ document.body.innerHTML = `
   <select id="preset-select">
     <option value="table-topics"></option>
     <option value="evaluation"></option>
+    <option value="general-evaluator"></option>
     <option value="ice-breaker"></option>
     <option value="prepared"></option>
     <option value="long-speech"></option>

@@ -205,7 +205,7 @@ describe('stateLabel', () => {
 describe('keyAction', () => {
   it('maps digits to preset actions', () => {
     expect(keyAction('1')).toBe('preset:0');
-    expect(keyAction('5')).toBe('preset:4');
+    expect(keyAction('6')).toBe('preset:5');
   });
   it('maps letters and symbols', () => {
     expect(keyAction(' ')).toBe('toggle');
@@ -216,7 +216,7 @@ describe('keyAction', () => {
     expect(keyAction('L')).toBe('theme');
   });
   it('returns null for unbound keys', () => {
-    expect(keyAction('6')).toBeNull();
+    expect(keyAction('7')).toBeNull();
     expect(keyAction('x')).toBeNull();
   });
 });

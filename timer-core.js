@@ -11,17 +11,26 @@ export const STATES = ['start', 'green', 'yellow', 'red'];
 export const PRESETS = {
   'table-topics': { green: 60, yellow: 90, red: 120 },
   evaluation: { green: 120, yellow: 150, red: 180 },
+  'general-evaluator': { green: 180, yellow: 240, red: 300 },
   'ice-breaker': { green: 240, yellow: 300, red: 360 },
   prepared: { green: 300, yellow: 360, red: 420 },
   'long-speech': { green: 480, yellow: 540, red: 600 },
 };
-export const PRESET_KEYS = ['table-topics', 'evaluation', 'ice-breaker', 'prepared', 'long-speech'];
+export const PRESET_KEYS = [
+  'table-topics',
+  'evaluation',
+  'general-evaluator',
+  'ice-breaker',
+  'prepared',
+  'long-speech',
+];
 export const DEFAULT_PRESET = 'prepared';
 
 // Human-readable category names for the on-stage timing-rules header.
 const PRESET_LABELS = {
   'table-topics': 'Table Topics',
   evaluation: 'Evaluation',
+  'general-evaluator': 'General Evaluator',
   'ice-breaker': 'Ice Breaker',
   prepared: 'Prepared Speech',
   'long-speech': 'Long Speech',
@@ -232,9 +241,9 @@ export function stateLabel(state, overtime) {
 }
 
 // ---------- Keyboard ----------
-// Map a key to an action name, or null if unbound. Digits 1-5 select a preset.
+// Map a key to an action name, or null if unbound. Digits 1-6 select a preset.
 export function keyAction(key) {
-  if (key >= '1' && key <= '5') return `preset:${parseInt(key, 10) - 1}`;
+  if (key >= '1' && key <= '6') return `preset:${parseInt(key, 10) - 1}`;
   return KEY_ACTIONS[key] ?? null;
 }
 

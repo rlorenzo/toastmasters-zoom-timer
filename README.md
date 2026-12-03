@@ -21,6 +21,7 @@ Pick your speech type and click to download (or browse everything on the [releas
 |-----------------|----------------------|--------------------|---------------------|
 | Table Topics    | 1:00 / 1:30 / 2:00   | [download](https://github.com/rlorenzo/toastmasters-zoom-timer/releases/download/timer-videos/tm-timer-table-topics-corner.mp4) | [download](https://github.com/rlorenzo/toastmasters-zoom-timer/releases/download/timer-videos/tm-timer-table-topics-center.mp4) |
 | Evaluation      | 2:00 / 2:30 / 3:00   | [download](https://github.com/rlorenzo/toastmasters-zoom-timer/releases/download/timer-videos/tm-timer-evaluation-corner.mp4) | [download](https://github.com/rlorenzo/toastmasters-zoom-timer/releases/download/timer-videos/tm-timer-evaluation-center.mp4) |
+| General Evaluator | 3:00 / 4:00 / 5:00 | [download](https://github.com/rlorenzo/toastmasters-zoom-timer/releases/download/timer-videos/tm-timer-general-evaluator-corner.mp4) | [download](https://github.com/rlorenzo/toastmasters-zoom-timer/releases/download/timer-videos/tm-timer-general-evaluator-center.mp4) |
 | Ice Breaker     | 4:00 / 5:00 / 6:00   | [download](https://github.com/rlorenzo/toastmasters-zoom-timer/releases/download/timer-videos/tm-timer-ice-breaker-corner.mp4) | [download](https://github.com/rlorenzo/toastmasters-zoom-timer/releases/download/timer-videos/tm-timer-ice-breaker-center.mp4) |
 | Prepared Speech | 5:00 / 6:00 / 7:00   | [download](https://github.com/rlorenzo/toastmasters-zoom-timer/releases/download/timer-videos/tm-timer-prepared-corner.mp4) | [download](https://github.com/rlorenzo/toastmasters-zoom-timer/releases/download/timer-videos/tm-timer-prepared-center.mp4) |
 | Long Speech     | 8:00 / 9:00 / 10:00  | [download](https://github.com/rlorenzo/toastmasters-zoom-timer/releases/download/timer-videos/tm-timer-long-speech-corner.mp4) | [download](https://github.com/rlorenzo/toastmasters-zoom-timer/releases/download/timer-videos/tm-timer-long-speech-center.mp4) |
@@ -89,7 +90,7 @@ This path is lower quality than the OBS route but requires no additional softwar
 | B     | Toggle bell                   |
 | L     | Toggle Toastmasters branding  |
 | ? or / | Open setup guide              |
-| 1–5   | Jump to preset                |
+| 1–6   | Jump to preset                |
 
 ---
 
@@ -99,6 +100,7 @@ This path is lower quality than the OBS route but requires no additional softwar
 |-----------------|-------|--------|-------|
 | Table Topics    | 1:00  | 1:30   | 2:00  |
 | Evaluation      | 2:00  | 2:30   | 3:00  |
+| General Evaluator | 3:00 | 4:00 | 5:00 |
 | Ice Breaker     | 4:00  | 5:00   | 6:00  |
 | Prepared Speech | 5:00  | 6:00   | 7:00  |
 | Long Speech     | 8:00  | 9:00   | 10:00 |
