@@ -21,5 +21,9 @@
     //   "**/generated/**"     // OpenAPI, Protobuf codegen
     // ]
   },
-  "rules": {},
+  "rules": {
+    // @napi-rs/canvas is used only by tools/generate-bg-video.mjs (CI video
+    // rendering), never by the shipped web app, so it belongs in devDependencies.
+    "dev-dependencies-in-production": "off",
+  },
 }
