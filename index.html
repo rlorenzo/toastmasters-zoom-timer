@@ -73,15 +73,17 @@
       </header>
 
       <!-- Clock readout -->
-      <div class="clock-block" aria-live="polite" aria-atomic="true">
-        <div id="clock-html" aria-label="Elapsed time">0:00</div>
-        <div id="state-label-html" class="state-badge">START</div>
+      <!-- Only the state badge is live: the clock ticks every second and would
+           flood screen readers. -->
+      <div class="clock-block">
+        <div id="clock-html">0:00</div>
+        <div id="state-label-html" class="state-badge" aria-live="polite">START</div>
       </div>
 
       <!-- Camera selector -->
       <div class="field-group">
         <label for="camera-select">Camera</label>
-        <select id="camera-select" aria-label="Select webcam">
+        <select id="camera-select">
           <option value="">— detecting cameras… —</option>
         </select>
       </div>
@@ -89,7 +91,7 @@
       <!-- Preset selector -->
       <div class="field-group">
         <label for="preset-select">Speech type</label>
-        <select id="preset-select" aria-label="Select speech preset">
+        <select id="preset-select">
           <option value="table-topics">Table Topics (1–2 min)</option>
           <option value="evaluation">Evaluation (2–3 min)</option>
           <option value="ice-breaker">Ice Breaker (4–6 min)</option>
@@ -109,7 +111,6 @@
               type="text"
               inputmode="numeric"
               placeholder="m:ss"
-              aria-label="Green light time (m:ss)"
               pattern="[0-9]+:[0-5][0-9]"
               maxlength="5"
             />
@@ -121,7 +122,6 @@
               type="text"
               inputmode="numeric"
               placeholder="m:ss"
-              aria-label="Yellow light time (m:ss)"
               pattern="[0-9]+:[0-5][0-9]"
               maxlength="5"
             />
@@ -133,7 +133,6 @@
               type="text"
               inputmode="numeric"
               placeholder="m:ss"
-              aria-label="Red light time (m:ss)"
               pattern="[0-9]+:[0-5][0-9]"
               maxlength="5"
             />
@@ -147,7 +146,7 @@
           type="button"
           id="btn-start-pause"
           class="btn btn-primary"
-          aria-label="Start timer (Space)"
+          aria-label="Start (Space)"
         >
           <span class="btn-label">Start</span>
           <kbd aria-hidden="true">Space</kbd>
@@ -165,7 +164,7 @@
           type="button"
           id="btn-bell"
           class="btn btn-icon"
-          aria-label="Toggle bell chimes (B)"
+          aria-label="Bell chimes (B)"
           aria-pressed="false"
         >
           <span class="btn-icon-glyph" aria-hidden="true">&#128276;</span>
@@ -179,7 +178,7 @@
           type="button"
           id="btn-theme"
           class="btn btn-icon"
-          aria-label="Toggle Toastmasters branding (L)"
+          aria-label="Logo: Toastmasters branding (L)"
           aria-pressed="true"
         >
           <span class="btn-icon-glyph" aria-hidden="true">&#127912;</span>
@@ -190,7 +189,7 @@
 
       <!-- Help / Setup Guide -->
       <div class="btn-group btn-group--footer" role="group">
-        <button type="button" id="btn-help" class="btn btn-ghost" aria-label="Open setup guide (?)">
+        <button type="button" id="btn-help" class="btn btn-ghost" aria-label="Setup guide (?)">
           <span class="btn-label">Setup Guide</span>
           <kbd aria-hidden="true">?</kbd>
         </button>

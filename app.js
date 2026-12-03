@@ -509,10 +509,7 @@ function setStartPauseLabel() {
   if (!btnStartPauseLabel) return;
   const running = app.mode === 'running';
   btnStartPauseLabel.textContent = running ? 'Pause' : 'Start';
-  btnStartPause?.setAttribute(
-    'aria-label',
-    running ? 'Pause timer (Space)' : 'Start timer (Space)'
-  );
+  btnStartPause?.setAttribute('aria-label', running ? 'Pause (Space)' : 'Start (Space)');
 }
 
 export function startTimer() {
